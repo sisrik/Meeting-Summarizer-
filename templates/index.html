@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetBrief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <p class="brand-mark">MB</p>
+        <div>
+          <p class="brand-name">MeetBrief</p>
+          <p class="brand-tag">Meeting intelligence</p>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="new-meeting-btn" type="button">New meeting</button>
+      <div class="history-head">
+        <h2>History</h2>
+      </div>
+      <nav class="history-list" id="history-list" aria-label="Meeting history"></nav>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn" id="menu-btn" type="button" aria-label="Open meeting history">☰</button>
+        <p class="topbar-title">MeetBrief</p>
+      </header>
+      <main id="main"></main>
+    </div>
+  </div>
+
+  <div class="overlay" id="sidebar-overlay" hidden></div>
+
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this meeting?</h2>
+      <p>The transcript and brief will be removed from this workspace.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-accept" type="button">Delete meeting</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    window.MEETBRIEF = { maxUploadMb: {{ max_upload_mb }} };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
